@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:quantumphysique/src/theme/qp_theme.dart';
 import 'package:quantumphysique/src/types/contrast.dart';
 import 'package:quantumphysique/src/types/date_format.dart';
@@ -11,6 +12,7 @@ part 'qp_theme_prefs.dart';
 part 'qp_ui_prefs.dart';
 part 'qp_reminder_prefs.dart';
 part 'qp_display_prefs.dart';
+part 'qp_backup_prefs.dart';
 
 /// Base preferences class for quantumphysique-owned settings.
 ///
@@ -133,6 +135,28 @@ abstract class QPPreferences {
 
   /// Resets all QP settings to their default values.
   void resetSettings() => loadDefaultSettings(override: true);
+
+  /// Settings a backup restores, by preference key.
+  ///
+  /// State of the device stays out: reminders need permissions there, and
+  /// onboarding or changelog flags belong to the install. Apps add their own.
+  Map<String, QPBackupSetting<Object>> get backupSettings =>
+      <String, QPBackupSetting<Object>>{
+        'qp_nightMode': QPBackupSetting<String>(
+          defaultNightMode,
+          isValid: (String value) => ThemeMode.values.any(
+            (ThemeMode mode) => mode.toStorageString() == value,
+          ),
+        ),
+        'qp_isAmoled': QPBackupSetting<bool>(defaultIsAmoled),
+        // Unknown values of these read as their defaults, so any is valid.
+        'qp_language': QPBackupSetting<String>(defaultLanguage.language),
+        'qp_theme': QPBackupSetting<String>(defaultThemeName),
+        'qp_schemeVariant': QPBackupSetting<String>(defaultSchemeVariant),
+        'qp_contrastLevel': QPBackupSetting<String>(defaultContrastLevel.name),
+        'qp_firstDay': QPBackupSetting<String>(defaultFirstDay.name),
+        'qp_dateFormat': QPBackupSetting<String>(defaultDatePrintFormat.name),
+      };
 
   // ---------------------------------------------------------------------------
   // Legacy key migration (Issue 21)
