@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quantumphysique/quantumphysique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -128,6 +130,45 @@ void main() {
 
       p.resetSettings();
       expect(sp.getString('qp_nightMode'), 'auto');
+    });
+  });
+
+  group('QPPreferences backup settings', () {
+    late _TestPrefs p;
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      p = _TestPrefs(await SharedPreferences.getInstance());
+    });
+
+    test('restores the exported settings and resets the others', () async {
+      p
+        ..nightMode = 'on'
+        ..isAmoled = true;
+      final Map<String, Object> exported = p.exportSettings(p.backupSettings);
+      expect(exported, <String, Object>{
+        'qp_nightMode': 'on',
+        'qp_isAmoled': true,
+      });
+
+      p.contrastLevel = QPContrast.one;
+      await p.restoreSettings(
+        p.backupSettings,
+        jsonDecode(jsonEncode(exported)) as Map<String, dynamic>,
+      );
+      expect(p.exportSettings(p.backupSettings), exported);
+    });
+
+    test('skips unknown keys and values the app cannot read', () async {
+      await p.restoreSettings(p.backupSettings, <String, Object?>{
+        'qp_isAmoled': 'yes',
+        'qp_nightMode': 'dusk',
+        'qp_removed': true,
+        'qp_contrastLevel': 'one',
+      });
+      expect(p.exportSettings(p.backupSettings), <String, Object>{
+        'qp_contrastLevel': 'one',
+      });
     });
   });
 }
