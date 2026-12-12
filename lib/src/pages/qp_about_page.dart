@@ -106,7 +106,7 @@ class QPAboutPage extends StatelessWidget {
       QPWidgetGroup(
         children: <Widget>[
           QPGroupedListTile(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             dense: true,
             title: AutoSizeText(
               aboutStrings.version.allInCaps,
@@ -123,7 +123,7 @@ class QPAboutPage extends StatelessWidget {
           ),
           if (changelog != null)
             QPGroupedListTile(
-              color: Theme.of(context).colorScheme.surfaceContainerLowest,
+              color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: AutoSizeText(
                 aboutStrings.changelog.allInCaps,
@@ -139,7 +139,7 @@ class QPAboutPage extends StatelessWidget {
             ),
           if (sourceCodeUrl != null)
             QPGroupedListTile(
-              color: Theme.of(context).colorScheme.surfaceContainerLowest,
+              color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: AutoSizeText(
                 aboutStrings.sourceCode.allInCaps,
@@ -155,7 +155,7 @@ class QPAboutPage extends StatelessWidget {
             ),
           if (licenceName != null && licenceUrl != null)
             QPGroupedListTile(
-              color: Theme.of(context).colorScheme.surfaceContainerLowest,
+              color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: AutoSizeText(
                 aboutStrings.licence.allInCaps,

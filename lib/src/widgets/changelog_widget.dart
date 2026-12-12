@@ -144,7 +144,7 @@ class _QPChangelogContentState extends State<QPChangelogContent>
                   final String label =
                       widget.sectionLabels?[section.key] ?? section.key.label;
                   return QPGroupedText(
-                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    color: Theme.of(context).colorScheme.surfaceBright,
                     text: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[

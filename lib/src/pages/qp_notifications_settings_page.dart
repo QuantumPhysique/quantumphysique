@@ -77,7 +77,7 @@ class _QPNotificationsSettingsPageState
         title: widget.strings.reminderTitle,
         children: <Widget>[
           QPGroupedListTile(
-            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceBright,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: QPLayout.padding,
             ),
@@ -115,7 +115,7 @@ class _QPNotificationsSettingsPageState
           children: <Widget>[
             for (final int day in orderedDays)
               QPGroupedChip(
-                color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                color: Theme.of(context).colorScheme.surfaceBright,
                 selected: selectedDays.contains(day),
                 onSelected: (bool selected) {
                   final List<int> updated = List<int>.from(selectedDays);
@@ -146,7 +146,7 @@ class _QPNotificationsSettingsPageState
           title: widget.strings.reminderTime,
           children: <Widget>[
             QPGroupedListTile(
-              color: Theme.of(context).colorScheme.surfaceContainerLowest,
+              color: Theme.of(context).colorScheme.surfaceBright,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: QPLayout.padding,
               ),

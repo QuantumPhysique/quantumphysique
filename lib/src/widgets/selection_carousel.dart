@@ -135,7 +135,7 @@ class _QPSelectionCarouselState<T> extends State<QPSelectionCarousel<T>> {
             shape: shapeFn(context, index, items.length, isSelected),
             color: isSelected
                 ? Theme.of(context).colorScheme.primaryContainer
-                : Theme.of(context).colorScheme.surfaceContainerLowest,
+                : Theme.of(context).colorScheme.surfaceBright,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 0.5 * padding),
               child: Column(
