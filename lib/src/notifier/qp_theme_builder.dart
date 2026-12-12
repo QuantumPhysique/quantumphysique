@@ -1,8 +1,6 @@
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/src/theme/qp_system_colors.dart';
-import 'package:quantumphysique/src/types/contrast.dart';
-import 'package:quantumphysique/src/types/scheme_variant.dart';
 
 /// Builds a [ThemeData] from the given parameters.
 ///
@@ -16,8 +14,8 @@ import 'package:quantumphysique/src/types/scheme_variant.dart';
 ThemeData buildQPThemeData({
   required Color seedColor,
   required Brightness brightness,
-  required QPSchemeVariant schemeVariant,
-  required QPContrast contrast,
+  required DynamicSchemeVariant schemeVariant,
+  required double contrast,
   bool isAmoled = false,
   bool isGrey = false,
   QPSystemColors? systemColors,
@@ -30,16 +28,16 @@ ThemeData buildQPThemeData({
       (systemColors != null
               ? systemColors.toColorScheme(
                   brightness: brightness,
-                  contrastLevel: contrast.contrast,
-                  variant: schemeVariant.toDynamicSchemeVariant,
+                  contrastLevel: contrast,
+                  variant: schemeVariant,
                 )
               : ColorScheme.fromSeed(
                   seedColor: seedColor,
                   brightness: brightness,
-                  contrastLevel: contrast.contrast,
+                  contrastLevel: contrast,
                   dynamicSchemeVariant: isGrey
                       ? DynamicSchemeVariant.monochrome
-                      : schemeVariant.toDynamicSchemeVariant,
+                      : schemeVariant,
                 ))
           .harmonized();
 

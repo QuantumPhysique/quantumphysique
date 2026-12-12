@@ -1,10 +1,8 @@
-import 'dart:ui';
-
-import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/src/notifier/qp_notifier.dart';
+import 'package:quantumphysique/src/notifier/qp_theme_builder.dart';
 import 'package:quantumphysique/src/theme/qp_expressive.dart';
 import 'package:quantumphysique/src/theme/qp_system_colors.dart';
 import 'package:quantumphysique/src/types/contrast.dart';
@@ -171,51 +169,6 @@ class QPTheme {
   /// Whether [brightness] is [Brightness.dark].
   bool get isDark => brightness == Brightness.dark;
 
-  /// Returns [clr] after applying a surface-overlay at [elevation].
-  Color colorOfElevation(double elevation, Color clr) => Color.alphaBlend(
-    qpFontColor(clr).withValues(alpha: qpOverlayOpacity(elevation)),
-    clr,
-  );
-
-  /// Surface at elevation 24.
-  Color get bgShade1 => bgElevated(24);
-
-  /// Surface at elevation 6.
-  Color get bgShade2 => bgElevated(6);
-
-  /// Surface at elevation 2.
-  Color get bgShade3 => bgElevated(2);
-
-  /// Surface at elevation 1.
-  Color get bgShade4 => bgElevated(1);
-
-  /// Returns the surface colour elevated by [elevation].
-  Color bgElevated(double elevation) =>
-      colorOfElevation(elevation, themeData.colorScheme.surface);
-
-  /// Header colour for dialogs (elevated in dark mode).
-  Color? get dialogHeaderColor => isDark
-      ? qpColorElevated(
-          themeData.dialogTheme.backgroundColor!,
-          themeData.dialogTheme.elevation!,
-        )
-      : themeData.dialogTheme.backgroundColor;
-
-  /// Body colour for dialogs (slightly elevated in dark mode).
-  Color get dialogColor => isDark
-      ? qpColorElevated(
-          themeData.dialogTheme.backgroundColor!,
-          themeData.dialogTheme.elevation! / 4,
-        )
-      : bgShade3;
-
-  /// Top-to-bottom gradient over the app background.
-  LinearGradient get bgGradient => LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: <Color>[themeData.colorScheme.surface, bgShade4],
-  );
-
   /// Threshold used to decide whether [seedColor] is achromatic.
   final double colorThreshold = 25 / 255;
 
@@ -227,62 +180,15 @@ class QPTheme {
 
   /// Fully configured [ThemeData] for this [QPTheme].
   ThemeData get themeData {
-    final QPSystemColors? systemColors = this.systemColors;
-    ColorScheme colorScheme =
-        (systemColors != null
-                ? systemColors.toColorScheme(
-                    brightness: brightness,
-                    contrastLevel: contrast,
-                    variant: schemeVariant,
-                  )
-                : ColorScheme.fromSeed(
-                    seedColor: seedColor,
-                    brightness: brightness,
-                    contrastLevel: contrast,
-                    dynamicSchemeVariant: isGrey
-                        ? DynamicSchemeVariant.monochrome
-                        : schemeVariant,
-                  ))
-            .harmonized();
-    if (isAmoled && brightness == Brightness.dark) {
-      colorScheme = colorScheme.copyWith(surface: Colors.black).harmonized();
-    }
-    final TextTheme txtTheme = ThemeData.from(colorScheme: colorScheme)
-        .textTheme
-        .apply(
-          fontFamily: 'packages/quantumphysique/RobotoFlex',
-          fontFamilyFallback: <String>['Roboto', 'Noto Sans'],
-        );
-    const ListTileThemeData listTileThemeData = ListTileThemeData(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(16)),
-      ),
+    final ThemeData theme = buildQPThemeData(
+      seedColor: seedColor,
+      brightness: brightness,
+      schemeVariant: schemeVariant,
+      contrast: contrast,
+      isAmoled: isAmoled,
+      isGrey: isGrey,
+      systemColors: systemColors,
     );
-    // ignore: deprecated_member_use
-    const SliderThemeData sliderTheme = SliderThemeData(year2023: false);
-    const CardThemeData cardTheme = CardThemeData(
-      shadowColor: Colors.transparent,
-    );
-    // ignore: deprecated_member_use
-    const ProgressIndicatorThemeData progressIndicatorTheme =
-        // ignore: deprecated_member_use
-        ProgressIndicatorThemeData(year2023: false);
-    final ThemeData theme =
-        ThemeData.from(
-          textTheme: txtTheme,
-          colorScheme: colorScheme,
-          useMaterial3: true,
-        ).copyWith(
-          listTileTheme: listTileThemeData,
-          sliderTheme: sliderTheme,
-          cardTheme: cardTheme,
-          progressIndicatorTheme: progressIndicatorTheme,
-          pageTransitionsTheme: const PageTransitionsTheme(
-            builders: <TargetPlatform, PageTransitionsBuilder>{
-              TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
-            },
-          ),
-        );
     return expressive ? qpExpressiveTheme(theme) : theme;
   }
 
@@ -468,36 +374,4 @@ extension QPThemeModeEncoding on ThemeMode {
     ThemeMode.dark: PhosphorIconsFill.moon,
     ThemeMode.system: PhosphorIconsFill.cloudSun,
   }[this]!;
-}
-
-// ── QPThemeExtension ──────────────────────────────────────────────────────────
-
-/// A [ThemeExtension] that carries the shared QP layout padding value.
-@immutable
-class QPThemeExtension extends ThemeExtension<QPThemeExtension> {
-  /// Creates a [QPThemeExtension].
-  const QPThemeExtension({required this.padding});
-
-  /// The global padding value in logical pixels.
-  final double? padding;
-
-  /// Returns a [TextTheme] coloured for use on a [ColorScheme.primaryContainer].
-  TextTheme primaryContainerTextTheme(BuildContext context) =>
-      Theme.of(context).textTheme.apply(
-        bodyColor: Theme.of(context).colorScheme.onPrimaryContainer,
-        displayColor: Theme.of(context).colorScheme.onPrimaryContainer,
-        decorationColor: Theme.of(context).colorScheme.onPrimaryContainer,
-      );
-
-  @override
-  QPThemeExtension copyWith({double? padding}) =>
-      QPThemeExtension(padding: padding ?? this.padding);
-
-  @override
-  QPThemeExtension lerp(ThemeExtension<QPThemeExtension>? other, double t) {
-    if (other is! QPThemeExtension) {
-      return this;
-    }
-    return QPThemeExtension(padding: lerpDouble(padding, other.padding, t));
-  }
 }
