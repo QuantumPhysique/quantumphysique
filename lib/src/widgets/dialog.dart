@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:quantumphysique/src/theme/qp_adaptive.dart';
 import 'package:quantumphysique/src/types/font.dart';
 import 'package:quantumphysique/src/widgets/qp_layout.dart';
 
@@ -34,6 +35,7 @@ class QPDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     const double pad = QPLayout.padding;
     return AlertDialog(
+      constraints: qpDialogConstraints,
       titlePadding: const EdgeInsets.all(pad),
       contentPadding:
           contentPadding ??
