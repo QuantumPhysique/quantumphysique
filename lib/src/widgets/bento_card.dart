@@ -202,13 +202,17 @@ class QPBentoCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          AutoSizeText(
-            _label!,
-            style: Theme.of(context).textTheme.bodySmall!.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
+          // Bounded by the height the value leaves, so that the label
+          // shrinks instead of overflowing a short card.
+          Flexible(
+            child: AutoSizeText(
+              _label!,
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+              maxLines: 3,
+              textAlign: TextAlign.center,
             ),
-            maxLines: 3,
-            textAlign: TextAlign.center,
           ),
           AutoSizeText(
             _value!,
