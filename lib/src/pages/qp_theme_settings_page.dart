@@ -139,7 +139,7 @@ class _DarkModeListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     const double halfPad = QPLayout.smallPadding;
     return QPGroupedListTile(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       contentPadding: const EdgeInsets.fromLTRB(
         QPLayout.padding,
         halfPad,
@@ -179,7 +179,7 @@ class _AmoledListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return QPGroupedWidget(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       child: SwitchListTile(
         dense: true,
         title: AutoSizeText(
@@ -217,7 +217,7 @@ class _ContrastLevelSetting extends StatelessWidget {
     const double halfPad = QPLayout.smallPadding;
     final QPNotifier notifier = Provider.of<QPNotifier>(context);
     return QPGroupedWidget(
-      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceBright,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
           QPLayout.padding,
@@ -323,8 +323,8 @@ class _SchemeVariantCarousel extends StatelessWidget {
         final ThemeData td = buildQPThemeData(
           seedColor: notifier.seedColor,
           brightness: isDark ? Brightness.dark : Brightness.light,
-          schemeVariant: variant,
-          contrast: notifier.contrastLevel,
+          schemeVariant: variant.toDynamicSchemeVariant,
+          contrast: notifier.contrastLevel.contrast,
         );
         return Padding(
           padding: const EdgeInsets.all(0.5 * QPLayout.padding),

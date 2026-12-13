@@ -142,8 +142,8 @@ void main() {
       final ThemeData theme = buildQPThemeData(
         seedColor: Colors.black,
         brightness: Brightness.light,
-        schemeVariant: QPSchemeVariant.material,
-        contrast: QPContrast.normal,
+        schemeVariant: QPSchemeVariant.material.toDynamicSchemeVariant,
+        contrast: QPContrast.normal.contrast,
         systemColors: QPSystemColors.fromCorePalette(core),
       );
 
@@ -157,8 +157,8 @@ void main() {
         // seeded path; the system path must not be flattened by it.
         seedColor: Colors.black,
         brightness: Brightness.light,
-        schemeVariant: QPSchemeVariant.material,
-        contrast: QPContrast.normal,
+        schemeVariant: QPSchemeVariant.material.toDynamicSchemeVariant,
+        contrast: QPContrast.normal.contrast,
         isGrey: true,
         systemColors: QPSystemColors.fromCorePalette(core),
       );
@@ -170,8 +170,8 @@ void main() {
       final ThemeData theme = buildQPThemeData(
         seedColor: Colors.black,
         brightness: Brightness.dark,
-        schemeVariant: QPSchemeVariant.material,
-        contrast: QPContrast.normal,
+        schemeVariant: QPSchemeVariant.material.toDynamicSchemeVariant,
+        contrast: QPContrast.normal.contrast,
         isAmoled: true,
         systemColors: QPSystemColors.fromCorePalette(_osPalette()),
       );

@@ -81,8 +81,8 @@ extension QPThemeStateExtension on QPNotifier {
   ThemeData get lightTheme => buildQPThemeData(
     seedColor: seedColor,
     brightness: Brightness.light,
-    schemeVariant: schemeVariant,
-    contrast: contrastLevel,
+    schemeVariant: schemeVariant.toDynamicSchemeVariant,
+    contrast: contrastLevel.contrast,
     isGrey: _isSeedGrey,
     systemColors: activeSystemColors,
   );
@@ -91,8 +91,8 @@ extension QPThemeStateExtension on QPNotifier {
   ThemeData get darkTheme => buildQPThemeData(
     seedColor: seedColor,
     brightness: Brightness.dark,
-    schemeVariant: schemeVariant,
-    contrast: contrastLevel,
+    schemeVariant: schemeVariant.toDynamicSchemeVariant,
+    contrast: contrastLevel.contrast,
     isAmoled: isAmoled,
     isGrey: _isSeedGrey,
     systemColors: activeSystemColors,

@@ -1,5 +1,10 @@
+import 'dart:math';
+
+import 'package:flutter/rendering.dart' show SliverConstraints;
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:quantumphysique/src/theme/qp_adaptive.dart';
+import 'package:quantumphysique/src/theme/qp_theme.dart';
 import 'package:quantumphysique/src/types/font.dart';
 import 'package:quantumphysique/src/types/string_extension.dart';
 import 'package:quantumphysique/src/widgets/qp_layout.dart';
@@ -34,13 +39,18 @@ class _QPSliverAppBarSnapState extends State<QPSliverAppBarSnap> {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    // True black turns every page background black, not only surface.
+    final Color background = (QPTheme.of(context)?.isAmoled ?? false)
+        ? colorScheme.surface
+        : colorScheme.surfaceContainer;
     return NotificationListener<ScrollEndNotification>(
       onNotification: (_) {
         _snap();
         return false;
       },
       child: ColoredBox(
-        color: Theme.of(context).colorScheme.surfaceContainer,
+        color: background,
         child: CustomScrollView(
           controller: _controller,
           slivers: <Widget>[
@@ -54,23 +64,39 @@ class _QPSliverAppBarSnapState extends State<QPSliverAppBarSnap> {
                   style: Theme.of(context).textTheme.emphasized.headlineMedium
                       ?.apply(color: Theme.of(context).colorScheme.onSurface),
                 ),
-                backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
-                leading: IconButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: PhosphorIcon(
-                    PhosphorIconsDuotone.arrowLeft,
-                    duotoneSecondaryColor: Theme.of(
-                      context,
-                    ).colorScheme.surfaceContainerLowest,
-                    duotoneSecondaryOpacity: 1.0,
-                  ),
-                ),
+                backgroundColor: background,
+                automaticallyImplyLeading: false,
+                // None on the first page of a navigator, as in a detail pane.
+                leading: Navigator.of(context).canPop()
+                    ? IconButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: PhosphorIcon(
+                          PhosphorIconsDuotone.arrowLeft,
+                          duotoneSecondaryColor: Theme.of(
+                            context,
+                          ).colorScheme.surfaceBright,
+                          duotoneSecondaryOpacity: 1.0,
+                        ),
+                      )
+                    : null,
                 expandedHeight: maxHeight - MediaQuery.of(context).padding.top,
               ),
             ),
-            SliverPadding(
-              padding: const EdgeInsets.all(QPLayout.padding),
-              sliver: SliverList.list(children: widget.sliverlist),
+            SliverLayoutBuilder(
+              builder: (BuildContext context, SliverConstraints constraints) {
+                // Settings do not stretch across wide windows.
+                final double side = max(
+                  QPLayout.padding,
+                  (constraints.crossAxisExtent - qpMaxListWidth) / 2,
+                );
+                return SliverPadding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: side,
+                    vertical: QPLayout.padding,
+                  ),
+                  sliver: SliverList.list(children: widget.sliverlist),
+                );
+              },
             ),
             const SliverFillRemaining(
               hasScrollBody: false,

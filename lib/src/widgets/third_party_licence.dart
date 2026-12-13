@@ -42,7 +42,7 @@ class QPThirdPartyLicence {
   ListTile toListTile(BuildContext context, QPAboutStrings strings) =>
       QPGroupedListTile(
         dense: true,
-        color: Theme.of(context).colorScheme.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceBright,
         title: AutoSizeText(
           name.inCaps,
           style: Theme.of(context).textTheme.bodyLarge,
