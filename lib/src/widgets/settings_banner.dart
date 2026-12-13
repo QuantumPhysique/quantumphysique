@@ -56,7 +56,7 @@ class QPSettingsBanner extends StatelessWidget {
     final Color resolvedFontColor =
         fontColor ?? theme.colorScheme.onTertiaryContainer;
     final Color resolvedTrailingColor =
-        trailingColor ?? theme.colorScheme.surfaceContainerLowest;
+        trailingColor ?? theme.colorScheme.surfaceBright;
     final bool hasTrailingIcon = trailingIcon != null;
 
     return Material(

@@ -64,7 +64,7 @@ class QPButtonGroup<T> extends StatelessWidget {
 
   /// Background color of the unselected segments.
   ///
-  /// Defaults to [ColorScheme.surfaceContainerLowest] when omitted. The
+  /// Defaults to [ColorScheme.surfaceBright] when omitted. The
   /// selected segment always uses [ColorScheme.secondaryContainer].
   final Color? color;
 
@@ -128,7 +128,7 @@ class _QPButtonGroupSegment<T> extends StatelessWidget {
 
     final Color background = selected
         ? cs.secondaryContainer
-        : unselectedColor ?? cs.surfaceContainerLowest;
+        : unselectedColor ?? cs.surfaceBright;
     final Color foreground = !enabled
         ? cs.onSurface.withValues(alpha: 0.38)
         : selected

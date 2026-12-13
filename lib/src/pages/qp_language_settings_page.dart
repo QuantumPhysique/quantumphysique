@@ -97,7 +97,7 @@ class _QPLanguageRadioTile extends StatelessWidget {
     return QPGroupedRadioListTile<String>(
       color: isSelected
           ? colorScheme.secondaryContainer
-          : colorScheme.surfaceContainerLowest,
+          : colorScheme.surfaceBright,
       shape: isSelected ? const StadiumBorder() : null,
       value: language.language,
       title: Text(

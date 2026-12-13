@@ -43,7 +43,8 @@ ThemeData buildQPThemeData({
                 ))
           .harmonized();
 
-  if (isAmoled && brightness == Brightness.dark) {
+  final bool trueBlack = isAmoled && brightness == Brightness.dark;
+  if (trueBlack) {
     colorScheme = colorScheme.copyWith(surface: Colors.black).harmonized();
   }
 
@@ -78,6 +79,10 @@ ThemeData buildQPThemeData({
     sliderTheme: sliderTheme,
     cardTheme: cardTheme,
     progressIndicatorTheme: progressIndicatorTheme,
+    // The bar sits on surfaceContainer by default, which true black keeps.
+    navigationBarTheme: trueBlack
+        ? NavigationBarThemeData(backgroundColor: colorScheme.surface)
+        : null,
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: <TargetPlatform, PageTransitionsBuilder>{
         TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),

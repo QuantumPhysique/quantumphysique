@@ -254,7 +254,7 @@ class _SettingsTile extends StatelessWidget {
       selected: selected,
       color: selected
           ? colorScheme.secondaryContainer
-          : colorScheme.surfaceContainerLowest,
+          : colorScheme.surfaceBright,
       contentPadding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
       leading: PPIcon(tile.icon, context),
       title: Text(

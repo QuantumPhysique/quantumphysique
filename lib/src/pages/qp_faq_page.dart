@@ -79,7 +79,7 @@ class _QPFAQEntryWidget extends StatelessWidget {
     return QPWidgetGroup(
       children: <Widget>[
         QPGroupedListTile(
-          color: Theme.of(context).colorScheme.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceBright,
           leading: PPIcon(PhosphorIconsDuotone.question, context),
           title: Text(
             entry.question,
@@ -89,7 +89,7 @@ class _QPFAQEntryWidget extends StatelessWidget {
           ),
         ),
         QPGroupedListTile(
-          color: Theme.of(context).colorScheme.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceBright,
           leading: PPIcon(PhosphorIconsDuotone.chatCircleDots, context),
           title: Text(
             entry.answer,
