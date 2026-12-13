@@ -323,8 +323,8 @@ class _SchemeVariantCarousel extends StatelessWidget {
         final ThemeData td = buildQPThemeData(
           seedColor: notifier.seedColor,
           brightness: isDark ? Brightness.dark : Brightness.light,
-          schemeVariant: variant,
-          contrast: notifier.contrastLevel,
+          schemeVariant: variant.toDynamicSchemeVariant,
+          contrast: notifier.contrastLevel.contrast,
         );
         return Padding(
           padding: const EdgeInsets.all(0.5 * QPLayout.padding),
