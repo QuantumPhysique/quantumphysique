@@ -320,18 +320,11 @@ class _QPHomePageState extends State<QPHomePage> with TickerProviderStateMixin {
           sizing: StackFit.expand,
           children: <Widget>[
             for (int index = 0; index < destinations.length; index++)
+              // Hidden destinations keep the app bar's controller too: a scroll
+              // view cannot move onto a NestedScrollView's controller in place.
               TickerMode(
                 enabled: index == selected,
-                // Only the shown destination scrolls with the app bar; hidden
-                // ones would move along with it.
-                child: index == selected
-                    ? PrimaryScrollController(
-                        controller: PrimaryScrollController.of(context),
-                        child: _destination(destinations[index], supporting),
-                      )
-                    : PrimaryScrollController.none(
-                        child: _destination(destinations[index], supporting),
-                      ),
+                child: _destination(destinations[index], supporting),
               ),
           ],
         );
