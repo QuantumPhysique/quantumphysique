@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/src/widgets/qp_layout.dart';
 import 'package:quantumphysique/src/widgets/tile_group/tile_group.dart';
@@ -25,9 +27,21 @@ ShapeBorder qpSelectionCarouselItemShape(
   );
 }
 
+/// Narrowest an item shown in full gets: the wider the carousel, the more
+/// items it shows in full.
+const double _minItemWidth = 6 * QPLayout.padding;
+
+/// Fewest items the carousel shows in full while it scrolls.
+const int _minFullItems = 3;
+
+/// Flex weight of an item shown in full; one peeking in at either end has 1.
+const int _fullItemWeight = 3;
+
 /// A generic horizontal carousel for selecting from a list of items.
 ///
-/// Used by [QPThemeSettingsPage] for palette and scheme-variant selection.
+/// Shows as many items in full as its width fits, and all of them without
+/// scrolling once they fit. Used by [QPThemeSettingsPage] for palette and
+/// scheme-variant selection.
 class QPSelectionCarousel<T> extends StatefulWidget {
   /// Creates a [QPSelectionCarousel].
   const QPSelectionCarousel({
@@ -65,47 +79,63 @@ class QPSelectionCarousel<T> extends StatefulWidget {
 }
 
 class _QPSelectionCarouselState<T> extends State<QPSelectionCarousel<T>> {
-  late final CarouselController _carouselController;
-  bool _initialized = false;
+  CarouselController? _carouselController;
+
+  // A new list of weights re-snaps the carousel, so the list is replaced
+  // only when the items shown in full change.
+  ({int fullItems, int count})? _layout;
+  List<int> _flexWeights = const <int>[];
 
   @override
   void dispose() {
-    _carouselController.dispose();
+    _carouselController?.dispose();
     super.dispose();
   }
 
-  double _estimateHeight(BuildContext context, double width) {
+  /// Items shown in full on [width]: all of them once they fit at
+  /// [_minItemWidth], else as many as fit between two peeking ones.
+  int _fullItemsFor(double width) {
+    final int count = widget.items.length;
+    if (width >= count * _minItemWidth) {
+      return count;
+    }
+    const double peekWidth = _minItemWidth / _fullItemWeight;
+    final int fitting = ((width - 2 * peekWidth) / _minItemWidth).floor();
+    return min(max(_minFullItems, fitting), count);
+  }
+
+  /// Flex weights with [fullItems] of the items shown in full.
+  List<int> _flexWeightsFor(int fullItems) {
+    final ({int fullItems, int count}) layout = (
+      fullItems: fullItems,
+      count: widget.items.length,
+    );
+    if (layout != _layout) {
+      _layout = layout;
+      _flexWeights = fullItems == layout.count
+          ? List<int>.filled(layout.count, 1)
+          : <int>[1, ...List<int>.filled(fullItems, _fullItemWeight), 1];
+    }
+    return _flexWeights;
+  }
+
+  double _estimateHeight(BuildContext context, double itemWidth) {
     const double padding = QPLayout.padding;
     const double space = QPLayout.space;
-    final double labelFontSize = Theme.of(
-      context,
-    ).textTheme.labelMedium!.fontSize!;
-    final double labelHeight = labelFontSize * 1.2;
+    final double labelHeight =
+        Theme.of(context).textTheme.labelMedium!.fontSize! * 1.2;
     const double radioBlockHeight = 24.0 + 0.5 * padding;
-    final double colorAreaHeight = (width * 0.25).clamp(
-      4 * labelFontSize,
-      width * 0.65,
-    );
-    return ((0.5 * padding) +
-            labelHeight +
-            (0.5 * padding) +
-            colorAreaHeight +
-            (2 * space) +
-            radioBlockHeight)
-        .clamp(140.0, double.infinity);
+    // The colour preview is as tall as the item is wide.
+    return (0.5 * padding) +
+        labelHeight +
+        (0.5 * padding) +
+        itemWidth +
+        (2 * space) +
+        radioBlockHeight;
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_initialized) {
-      _initialized = true;
-      final int idx = widget.items.indexWhere(widget.isSelected);
-      final int start = idx < 0
-          ? 0
-          : (idx < widget.items.length - 3 ? idx : widget.items.length - 3);
-      _carouselController = CarouselController(initialItem: start);
-    }
-
     const double padding = QPLayout.padding;
     const double space = QPLayout.space;
     final List<T> items = widget.items;
@@ -117,11 +147,11 @@ class _QPSelectionCarouselState<T> extends State<QPSelectionCarousel<T>> {
     final ShapeBorder Function(BuildContext, int, int, bool) shapeFn =
         widget.shapeBuilder ?? qpSelectionCarouselItemShape;
 
-    Widget buildCarousel() {
+    Widget buildCarousel(List<int> flexWeights) {
       return CarouselView.weighted(
         controller: _carouselController,
         scrollDirection: Axis.horizontal,
-        flexWeights: const <int>[1, 3, 3, 3, 1],
+        flexWeights: flexWeights,
         padding: const EdgeInsets.symmetric(horizontal: space),
         itemSnapping: true,
         backgroundColor: Colors.transparent,
@@ -188,16 +218,26 @@ class _QPSelectionCarouselState<T> extends State<QPSelectionCarousel<T>> {
       },
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          final Widget carousel = buildCarousel();
-          if (constraints.hasBoundedHeight && constraints.maxHeight.isFinite) {
-            return carousel;
-          }
           final double width =
               constraints.hasBoundedWidth && constraints.maxWidth.isFinite
               ? constraints.maxWidth
               : MediaQuery.of(context).size.width;
+          final int fullItems = _fullItemsFor(width);
+          final List<int> flexWeights = _flexWeightsFor(fullItems);
+          final int selected = items.indexWhere(widget.isSelected);
+          _carouselController ??= CarouselController(
+            initialItem: selected.clamp(0, items.length - fullItems),
+          );
+          final Widget carousel = buildCarousel(flexWeights);
+          if (constraints.hasBoundedHeight && constraints.maxHeight.isFinite) {
+            return carousel;
+          }
+          final int totalWeight = flexWeights.reduce((int a, int b) => a + b);
           return SizedBox(
-            height: _estimateHeight(context, width),
+            height: _estimateHeight(
+              context,
+              width * flexWeights.reduce(max) / totalWeight,
+            ),
             child: carousel,
           );
         },
