@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:quantumphysique/src/app/qp_notification_service.dart';
 import 'package:quantumphysique/src/app/qp_reminder.dart';
+import 'package:quantumphysique/src/theme/qp_theme.dart';
 
 /// A generic splash screen for quantumphysique-based apps.
 ///
@@ -10,7 +11,7 @@ import 'package:quantumphysique/src/app/qp_reminder.dart';
 /// widget produced by [homeBuilder] once initialisation completes.
 ///
 /// An optional [child] (e.g. a logo or animation) is displayed centred on the
-/// splash surface. When omitted a [CircularProgressIndicator] is shown.
+/// splash surface. When omitted, a loading indicator is shown.
 ///
 /// ```dart
 /// // In main() / initial route:
@@ -40,7 +41,8 @@ class QPSplash extends StatefulWidget {
 
   /// Widget displayed in the centre of the splash screen.
   ///
-  /// Defaults to a [CircularProgressIndicator] when `null`.
+  /// Defaults, when `null`, to a [LoadingIndicator] under
+  /// `QPApp(expressive: true)` and to a [CircularProgressIndicator] otherwise.
   final Widget? child;
 
   @override
@@ -99,7 +101,9 @@ class _QPSplashState extends State<QPSplash> {
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: Center(
         child: widget.child == null
-            ? const CircularProgressIndicator()
+            ? QPTheme.of(context)!.expressive
+                  ? const LoadingIndicator()
+                  : const CircularProgressIndicator()
             : SizedBox(
                 width: MediaQuery.of(context).size.width * 0.8,
                 child: widget.child,

@@ -1,4 +1,5 @@
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/src/theme/qp_system_colors.dart';
 
@@ -46,11 +47,18 @@ ThemeData buildQPThemeData({
     colorScheme = colorScheme.copyWith(surface: Colors.black).harmonized();
   }
 
-  final TextTheme txtTheme = ThemeData.from(colorScheme: colorScheme).textTheme
-      .apply(
-        fontFamily: 'packages/quantumphysique/RobotoFlex',
-        fontFamilyFallback: <String>['Roboto', 'Noto Sans'],
-      );
+  final Typography typography = Typography.material2025(
+    platform: defaultTargetPlatform,
+    colorScheme: colorScheme,
+  );
+  final TextTheme txtTheme =
+      (colorScheme.brightness == Brightness.dark
+              ? typography.white
+              : typography.black)
+          .apply(
+            fontFamily: 'packages/quantumphysique/RobotoFlex',
+            fontFamilyFallback: <String>['Roboto', 'Noto Sans'],
+          );
 
   const ListTileThemeData listTileThemeData = ListTileThemeData(
     shape: RoundedRectangleBorder(
@@ -73,6 +81,9 @@ ThemeData buildQPThemeData({
     colorScheme: colorScheme,
     useMaterial3: true,
   ).copyWith(
+    // ThemeData.from keeps the 2021 typography, whose geometry has no
+    // emphasized styles.
+    typography: typography,
     listTileTheme: listTileThemeData,
     sliderTheme: sliderTheme,
     cardTheme: cardTheme,

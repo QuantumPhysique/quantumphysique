@@ -153,9 +153,7 @@ class QPFilterChipBar extends StatelessWidget {
                   _inCaps(title!),
                   style:
                       titleStyle ??
-                      Theme.of(
-                        context,
-                      ).textTheme.emphasized.titleMedium?.copyWith(
+                      Theme.of(context).textTheme.sporty.titleMedium?.copyWith(
                         color: Theme.of(context).colorScheme.primary,
                       ),
                 ),

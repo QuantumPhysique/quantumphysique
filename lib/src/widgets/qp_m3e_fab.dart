@@ -4,15 +4,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:quantumphysique/src/theme/qp_theme.dart';
 
-/// A Material 3 floating action button that supports both a compact (icon-only)
-/// state and an extended (icon + label) pill state.
+// The medium size of the Material 3 Expressive floating action button.
+const double _size = 80;
+const double _iconSize = 28;
+const double _radius = 20;
+const double _extendedPadding = 26;
+const double _labelSpacing = 12;
+
+/// A Material 3 Expressive floating action button of the medium size, compact
+/// (icon only) or extended (icon and label).
+///
+/// It is a [FloatingActionButton] in the Material 3 Expressive style, sized as
+/// `FloatingActionButton.medium` and the medium `FloatingActionButton.extended`
+/// of material_ui, which are not released yet.
 ///
 /// Use [M3EFloatingActionButton.medium] for a static 80×80 compact FAB.
 /// Use [M3EFloatingActionButton.extended] for a FAB that starts fully expanded
 /// with a visible label and collapses to the compact form while the user scrolls
 /// down, then re-expands on scroll-up.
 class M3EFloatingActionButton extends StatefulWidget {
-  /// Medium FAB: 80×80, icon size 34, corner radius 20. Icon-only.
+  /// Medium FAB: 80×80, icon size 28, corner radius 20. Icon-only.
   const M3EFloatingActionButton.medium({
     super.key,
     required this.onPressed,
@@ -80,14 +91,6 @@ class _M3EFloatingActionButtonState extends State<M3EFloatingActionButton>
   late final CurvedAnimation _curved;
   late final CurvedAnimation _labelFade;
   late double _target;
-
-  // ── geometry ──────────────────────────────────────────────────────────────
-  static const double _size = 80.0;
-  static const double _iconSize = 34.0;
-  static const double _compactRadius = 20.0;
-  static const double _compactPadH = (_size - _iconSize) / 2; // 23 dp
-  static const double _extendedPadH = 28.0;
-  static const double _labelSpacing = 12.0;
 
   @override
   void initState() {
@@ -164,119 +167,80 @@ class _M3EFloatingActionButtonState extends State<M3EFloatingActionButton>
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme cs = Theme.of(context).colorScheme;
-    final Color bg = widget.backgroundColor ?? cs.primaryContainer;
-    final Color fg = widget.foregroundColor ?? cs.onPrimaryContainer;
-    final Widget iconWidget =
-        widget.icon ??
-        Icon(PhosphorIconsRegular.plus, size: _iconSize, color: fg);
+    final Widget icon = widget.icon ?? const Icon(PhosphorIconsRegular.plus);
+    final double elevation = widget.elevation;
+    final Widget button = widget.label == null
+        ? FloatingActionButton(
+            onPressed: widget.onPressed,
+            tooltip: widget.tooltip,
+            heroTag: null,
+            backgroundColor: widget.backgroundColor,
+            foregroundColor: widget.foregroundColor,
+            elevation: elevation,
+            focusElevation: elevation,
+            hoverElevation: elevation,
+            highlightElevation: elevation,
+            enableFeedback: widget.enableFeedback,
+            child: icon,
+          )
+        : FloatingActionButton.extended(
+            onPressed: widget.onPressed,
+            tooltip: widget.tooltip,
+            heroTag: null,
+            backgroundColor: widget.backgroundColor,
+            foregroundColor: widget.foregroundColor,
+            elevation: elevation,
+            focusElevation: elevation,
+            hoverElevation: elevation,
+            highlightElevation: elevation,
+            enableFeedback: widget.enableFeedback,
+            icon: icon,
+            label: _collapsingLabel(),
+          );
+    // Until material_ui releases its medium sizes (flutter/packages#13970,
+    // #14065), the theme gives them to the regular and extended button.
+    return FloatingActionButtonTheme(
+      data: FloatingActionButtonTheme.of(context).copyWith(
+        variant: StyleVariant.material3Expressive,
+        sizeConstraints: const BoxConstraints.tightFor(
+          width: _size,
+          height: _size,
+        ),
+        extendedSizeConstraints: const BoxConstraints.tightFor(height: _size),
+        iconSize: _iconSize,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(_radius)),
+        ),
+        extendedPadding: const EdgeInsetsDirectional.symmetric(
+          horizontal: _extendedPadding,
+        ),
+        // The label carries the spacing, so that it collapses with the label.
+        extendedIconLabelSpacing: 0,
+        extendedTextStyle: Theme.of(context).textTheme.titleLarge,
+      ),
+      child: button,
+    );
+  }
 
-    if (widget.label == null) {
-      return _buildStaticMedium(bg, fg, iconWidget);
-    }
-
+  /// The label of the extended button, shrinking and fading as it collapses.
+  Widget _collapsingLabel() {
     // The spring eases by itself; the curve only shapes the fixed tween.
     final Animation<double> extent = QPTheme.of(context)!.expressive
         ? _controller
         : _curved;
-
-    return AnimatedBuilder(
-      animation: extent,
-      builder: (BuildContext context, Widget? _) {
-        final double t = extent.value;
-        const double radius = _compactRadius;
-        final double padH = _compactPadH + (_extendedPadH - _compactPadH) * t;
-
-        Widget tappable = InkWell(
-          borderRadius: BorderRadius.circular(radius),
-          onTap: widget.onPressed,
-          enableFeedback: widget.enableFeedback,
-          child: SizedBox(
-            height: _size,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: padH),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  SizedBox(
-                    width: _iconSize,
-                    height: _iconSize,
-                    child: Center(child: iconWidget),
-                  ),
-                  SizeTransition(
-                    axis: Axis.horizontal,
-                    sizeFactor: extent,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: FadeTransition(
-                      opacity: _labelFade,
-                      child: SizedBox(
-                        height: _size,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: <Widget>[
-                            const SizedBox(width: _labelSpacing),
-                            DefaultTextStyle.merge(
-                              style: Theme.of(
-                                context,
-                              ).textTheme.labelLarge!.copyWith(color: fg),
-                              child: widget.label!,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-
-        if (widget.tooltip != null && widget.tooltip!.isNotEmpty) {
-          tappable = Tooltip(message: widget.tooltip!, child: tappable);
-        }
-
-        return Material(
-          color: bg,
-          elevation: widget.elevation,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radius),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: tappable,
-        );
-      },
-    );
-  }
-
-  Widget _buildStaticMedium(Color bg, Color fg, Widget iconWidget) {
-    Widget tappable = InkWell(
-      borderRadius: BorderRadius.circular(_compactRadius),
-      onTap: widget.onPressed,
-      enableFeedback: widget.enableFeedback,
-      child: SizedBox(
-        width: _size,
-        height: _size,
-        child: Center(child: iconWidget),
-      ),
-    );
-
-    if (widget.tooltip != null && widget.tooltip!.isNotEmpty) {
-      tappable = Tooltip(message: widget.tooltip!, child: tappable);
-    }
-
-    return SizedBox(
-      width: _size,
-      height: _size,
-      child: Material(
-        color: bg,
-        elevation: widget.elevation,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(_compactRadius),
+    return SizeTransition(
+      axis: Axis.horizontal,
+      sizeFactor: extent,
+      alignment: AlignmentDirectional.centerStart,
+      child: FadeTransition(
+        opacity: _labelFade,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const SizedBox(width: _labelSpacing),
+            widget.label!,
+          ],
         ),
-        clipBehavior: Clip.antiAlias,
-        child: tappable,
       ),
     );
   }

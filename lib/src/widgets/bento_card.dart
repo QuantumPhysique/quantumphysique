@@ -30,7 +30,8 @@ class QPBentoCard extends StatelessWidget {
        _m3eShape = null,
        _rotateDuration = Duration.zero,
        _reversed = false,
-       _labelMaxLines = 3;
+       _labelMaxLines = 3,
+       _valueVariant = QPFontVariant.sporty;
 
   /// Two centered text rows: a small label on top and a bold value below.
   const QPBentoCard.text({
@@ -52,15 +53,17 @@ class QPBentoCard extends StatelessWidget {
        _m3eShape = null,
        _rotateDuration = Duration.zero,
        _reversed = false,
-       _labelMaxLines = 3;
+       _labelMaxLines = 3,
+       _valueVariant = QPFontVariant.sporty;
 
-  /// Vertical card with a small label and a large emphasized value.
+  /// Vertical card with a small label and a large value in [valueVariant].
   const QPBentoCard.textEmphasized({
     required String label,
     required String value,
     String? sublabel,
     bool reversed = false,
     Color? textColor,
+    QPFontVariant valueVariant = QPFontVariant.sporty,
     this.columnSpan = 6,
     this.rowSpan = 2,
     this.backgroundColor,
@@ -77,9 +80,11 @@ class QPBentoCard extends StatelessWidget {
        _m3eShape = null,
        _rotateDuration = Duration.zero,
        _reversed = reversed,
-       _labelMaxLines = 3;
+       _labelMaxLines = 3,
+       _valueVariant = valueVariant;
 
-  /// Horizontal card with a label and a large value placed side by side.
+  /// Horizontal card with a label and a large value in [valueVariant] placed
+  /// side by side.
   ///
   /// The label shrinks until it fits on [labelMaxLines] lines.
   const QPBentoCard.textInline({
@@ -88,6 +93,7 @@ class QPBentoCard extends StatelessWidget {
     bool reversed = false,
     Color? textColor,
     int labelMaxLines = 3,
+    QPFontVariant valueVariant = QPFontVariant.sporty,
     this.columnSpan = 6,
     this.rowSpan = 2,
     this.backgroundColor,
@@ -104,7 +110,8 @@ class QPBentoCard extends StatelessWidget {
        _m3eShape = null,
        _rotateDuration = Duration.zero,
        _reversed = reversed,
-       _labelMaxLines = labelMaxLines;
+       _labelMaxLines = labelMaxLines,
+       _valueVariant = valueVariant;
 
   /// Square card with a custom child, optional M3E shape background,
   /// and optional continuous rotation.
@@ -128,13 +135,15 @@ class QPBentoCard extends StatelessWidget {
        _m3eShape = m3eShape,
        _rotateDuration = rotateDuration,
        _reversed = false,
-       _labelMaxLines = 3;
+       _labelMaxLines = 3,
+       _valueVariant = QPFontVariant.sporty;
 
-  /// Large hero number on top with a subtitle below.
+  /// Large hero number in [valueVariant] on top with a subtitle below.
   factory QPBentoCard.hero({
     required String label,
     required String value,
     Color? textColor,
+    QPFontVariant valueVariant = QPFontVariant.sporty,
     int valueFlex = 2,
     int labelFlex = 1,
     int span = 6,
@@ -159,6 +168,7 @@ class QPBentoCard extends StatelessWidget {
         label: label,
         value: value,
         textColor: textColor,
+        valueVariant: valueVariant,
         valueFlex: valueFlex,
         labelFlex: labelFlex,
       ),
@@ -195,6 +205,7 @@ class QPBentoCard extends StatelessWidget {
   final String? _sublabel;
   final bool _reversed;
   final int _labelMaxLines;
+  final QPFontVariant _valueVariant;
 
   // ── Build helpers ─────────────────────────────────────────────────────────
 
@@ -220,7 +231,6 @@ class QPBentoCard extends StatelessWidget {
             _value!,
             style: Theme.of(context).textTheme.emphasized.bodyLarge!.copyWith(
               color: Theme.of(context).colorScheme.onSurface,
-              fontWeight: FontWeight.w700,
             ),
             maxLines: 1,
           ),
@@ -257,14 +267,11 @@ class QPBentoCard extends StatelessWidget {
           alignment: Alignment.center,
           child: AutoSizeText(
             _value!,
-            style: Theme.of(context).textTheme.emphasized.bodyMedium!
+            style: Theme.of(context).textTheme
+                .variant(_valueVariant)
+                .bodyMedium!
                 .onSurface(context)
-                .copyWith(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 200,
-                  height: 0.7,
-                  color: _textColor,
-                ),
+                .copyWith(fontSize: 200, height: 0.7, color: _textColor),
             maxLines: 1,
           ),
         ),
@@ -307,11 +314,10 @@ class QPBentoCard extends StatelessWidget {
         alignment: Alignment.center,
         child: AutoSizeText(
           _value!,
-          style: Theme.of(context).textTheme.emphasized.displayLarge!.copyWith(
-            fontWeight: FontWeight.w900,
-            fontSize: 200,
-            color: _textColor,
-          ),
+          style: Theme.of(context).textTheme
+              .variant(_valueVariant)
+              .displayLarge!
+              .copyWith(fontSize: 200, color: _textColor),
           maxLines: 1,
         ),
       ),
@@ -424,6 +430,7 @@ class _HeroContent extends StatelessWidget {
   const _HeroContent({
     required this.label,
     required this.value,
+    required this.valueVariant,
     this.textColor,
     this.valueFlex = 2,
     this.labelFlex = 1,
@@ -431,6 +438,7 @@ class _HeroContent extends StatelessWidget {
 
   final String label;
   final String value;
+  final QPFontVariant valueVariant;
   final Color? textColor;
   final int valueFlex;
   final int labelFlex;
@@ -449,12 +457,10 @@ class _HeroContent extends StatelessWidget {
               alignment: Alignment.center,
               child: AutoSizeText(
                 value,
-                style: Theme.of(context).textTheme.emphasized.displayLarge!
-                    .copyWith(
-                      color: color,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 200,
-                    ),
+                style: Theme.of(context).textTheme
+                    .variant(valueVariant)
+                    .displayLarge!
+                    .copyWith(color: color, fontSize: 200),
                 maxLines: 1,
               ),
             ),
