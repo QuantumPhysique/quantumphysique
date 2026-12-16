@@ -34,6 +34,13 @@ ThemeData qpExpressiveTheme(ThemeData theme) => theme.copyWith(
     style: theme.outlinedButtonTheme.style,
     variant: StyleVariant.material3Expressive,
   ),
+  textButtonTheme: TextButtonThemeData(
+    style: theme.textButtonTheme.style,
+    variant: StyleVariant.material3Expressive,
+  ),
+  floatingActionButtonTheme: theme.floatingActionButtonTheme.copyWith(
+    variant: StyleVariant.material3Expressive,
+  ),
   extensions: theme.extensions.values.followedBy(const <QPExpressiveExtension>[
     QPExpressiveExtension(),
   ]),
