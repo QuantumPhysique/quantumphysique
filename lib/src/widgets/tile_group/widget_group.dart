@@ -88,7 +88,7 @@ class QPWidgetGroup extends StatelessWidget {
                           titleStyle ??
                           Theme.of(
                             context,
-                          ).textTheme.emphasized.titleMedium?.copyWith(
+                          ).textTheme.sporty.titleMedium?.copyWith(
                             color: Theme.of(context).colorScheme.primary,
                           ),
                     ),
@@ -190,7 +190,7 @@ class QPSliverWidgetGroup extends StatelessWidget {
                             titleStyle ??
                             Theme.of(
                               context,
-                            ).textTheme.emphasized.titleMedium?.copyWith(
+                            ).textTheme.sporty.titleMedium?.copyWith(
                               color: Theme.of(context).colorScheme.primary,
                             ),
                       ),
