@@ -14,6 +14,7 @@ export 'src/types/first_day_localizations_delegate.dart';
 export 'src/types/date_format.dart';
 export 'src/types/logger.dart';
 export 'src/types/font.dart';
+export 'src/types/window_size.dart';
 export 'src/types/icons.dart';
 export 'src/types/strings.dart';
 export 'src/types/string_extension.dart';
