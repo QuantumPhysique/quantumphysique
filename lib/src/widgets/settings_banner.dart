@@ -91,8 +91,9 @@ class QPSettingsBanner extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             title,
-                            style: theme.textTheme.emphasized.titleLarge
-                                ?.copyWith(color: resolvedFontColor),
+                            style: theme.textTheme.sporty.titleLarge?.copyWith(
+                              color: resolvedFontColor,
+                            ),
                           ),
                           Text(
                             subtitle,

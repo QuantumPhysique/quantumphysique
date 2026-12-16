@@ -61,7 +61,7 @@ class _QPSliverAppBarSnapState extends State<QPSliverAppBarSnap> {
                 stretch: true,
                 title: Text(
                   widget.title.allInCaps,
-                  style: Theme.of(context).textTheme.emphasized.headlineMedium
+                  style: Theme.of(context).textTheme.sporty.headlineMedium
                       ?.apply(color: Theme.of(context).colorScheme.onSurface),
                 ),
                 backgroundColor: background,
