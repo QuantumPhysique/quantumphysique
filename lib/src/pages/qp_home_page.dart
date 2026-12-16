@@ -432,16 +432,11 @@ class _QPHomePageState extends State<QPHomePage> with TickerProviderStateMixin {
         context,
         TabBarView(controller: _tabController, children: _activeTabs),
       ),
-      floatingActionButton: widget.onFABPressed != null
-          ? AnimatedContainer(
-              alignment: Alignment.center,
-              height: _showFAB ? 80.0 : 0.0,
-              width: 80.0,
-              duration: const Duration(milliseconds: 200),
-              child: M3EFloatingActionButton.medium(
-                onPressed: () => widget.onFABPressed!(),
-                tooltip: widget.fabTooltip,
-              ),
+      // Null while hidden, so that the Scaffold scales the button out and in.
+      floatingActionButton: _showFAB
+          ? M3EFloatingActionButton.medium(
+              onPressed: () => widget.onFABPressed!(),
+              tooltip: widget.fabTooltip,
             )
           : null,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
