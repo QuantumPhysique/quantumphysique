@@ -50,6 +50,20 @@ kind() {
   fi
 }
 
+# The BREAKING CHANGE footer of commit $1, its wrapped lines joined: up to a
+# blank line or the next trailer
+breaking_footer() {
+  git log -1 --format=%b "$1" | awk '
+    found && (/^$/ || /^[A-Za-z-]+: /) { exit }
+    found { text = text " " $0 }
+    /^BREAKING[ -]CHANGE: / {
+      sub(/^BREAKING[ -]CHANGE: /, "")
+      text = $0
+      found = 1
+    }
+    END { print text }'
+}
+
 # The strongest kind among the commits after tag $1
 bump_since() {
   local commit best=''
@@ -106,8 +120,7 @@ notes() {
     case "$(kind "$commit")" in
       breaking)
         # The footer says what an app has to change, so it replaces the subject
-        footer="$(git log -1 --format=%b "$commit" |
-          sed -n -E '/^BREAKING[ -]CHANGE: /{s///p;q;}')"
+        footer="$(breaking_footer "$commit")"
         breaking+="- ${footer:-$subject}"$'\n'
         ;;
       feat) added+="- ${subject}"$'\n' ;;
