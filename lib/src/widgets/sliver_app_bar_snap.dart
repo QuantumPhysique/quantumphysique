@@ -19,6 +19,7 @@ class QPSliverAppBarSnap extends StatefulWidget {
     super.key,
     required this.title,
     required this.sliverlist,
+    this.bottom,
   });
 
   /// Page title displayed in the app bar.
@@ -26,6 +27,9 @@ class QPSliverAppBarSnap extends StatefulWidget {
 
   /// Sliver widgets rendered below the app bar.
   final List<Widget> sliverlist;
+
+  /// Widget at the bottom of the app bar, below which [sliverlist] scrolls.
+  final PreferredSizeWidget? bottom;
 
   @override
   State<QPSliverAppBarSnap> createState() => _QPSliverAppBarSnapState();
@@ -37,6 +41,38 @@ class _QPSliverAppBarSnapState extends State<QPSliverAppBarSnap> {
   double get maxHeight => 150 + MediaQuery.of(context).padding.top;
   double get minHeight => kToolbarHeight + MediaQuery.of(context).padding.top;
 
+  /// Margin beside the content, so that settings do not stretch across wide
+  /// windows.
+  double _sideMargin(double width) =>
+      max(QPLayout.padding, (width - qpMaxListWidth) / 2);
+
+  /// The [QPSliverAppBarSnap.bottom] in line with the content below it.
+  PreferredSizeWidget? get _bottom {
+    final PreferredSizeWidget? bottom = widget.bottom;
+    if (bottom == null) {
+      return null;
+    }
+    return PreferredSize(
+      preferredSize: Size.fromHeight(
+        bottom.preferredSize.height + QPLayout.smallPadding + QPLayout.padding,
+      ),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final double side = _sideMargin(constraints.maxWidth);
+          return Padding(
+            padding: EdgeInsets.fromLTRB(
+              side,
+              QPLayout.smallPadding,
+              side,
+              QPLayout.padding,
+            ),
+            child: SizedBox.fromSize(size: bottom.preferredSize, child: bottom),
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
@@ -44,6 +80,7 @@ class _QPSliverAppBarSnapState extends State<QPSliverAppBarSnap> {
     final Color background = (QPTheme.of(context)?.isAmoled ?? false)
         ? colorScheme.surface
         : colorScheme.surfaceContainer;
+    final PreferredSizeWidget? bottom = _bottom;
     return NotificationListener<ScrollEndNotification>(
       onNotification: (_) {
         _snap();
@@ -79,19 +116,18 @@ class _QPSliverAppBarSnapState extends State<QPSliverAppBarSnap> {
                         ),
                       )
                     : null,
-                expandedHeight: maxHeight - MediaQuery.of(context).padding.top,
+                expandedHeight:
+                    maxHeight -
+                    MediaQuery.of(context).padding.top +
+                    (bottom?.preferredSize.height ?? 0),
+                bottom: bottom,
               ),
             ),
             SliverLayoutBuilder(
               builder: (BuildContext context, SliverConstraints constraints) {
-                // Settings do not stretch across wide windows.
-                final double side = max(
-                  QPLayout.padding,
-                  (constraints.crossAxisExtent - qpMaxListWidth) / 2,
-                );
                 return SliverPadding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: side,
+                    horizontal: _sideMargin(constraints.crossAxisExtent),
                     vertical: QPLayout.padding,
                   ),
                   sliver: SliverList.list(children: widget.sliverlist),
