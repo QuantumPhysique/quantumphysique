@@ -50,9 +50,13 @@ class _QPAnimateInEffectState extends State<QPAnimateInEffect>
       duration: Duration(milliseconds: widget.durationInMilliseconds),
     );
 
-    Future<TickerFuture>.delayed(
+    Future<void>.delayed(
       Duration(milliseconds: widget.delayInMilliseconds),
-      () => animationController.forward(),
+      () {
+        if (mounted) {
+          animationController.forward();
+        }
+      },
     );
 
     _buildOffsetAnimation(SlideDirection.fromRight);
