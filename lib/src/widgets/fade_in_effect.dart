@@ -51,9 +51,13 @@ class _QPFadeInEffectState extends State<QPFadeInEffect>
       duration: Duration(milliseconds: widget.durationInMilliseconds),
     );
 
-    Future<TickerFuture>.delayed(
+    Future<void>.delayed(
       Duration(milliseconds: widget.delayInMilliseconds),
-      () => _animationController.forward(),
+      () {
+        if (mounted) {
+          _animationController.forward();
+        }
+      },
     );
 
     _opacityAnimation = Tween<double>(begin: 0, end: 1).animate(
@@ -66,9 +70,13 @@ class _QPFadeInEffectState extends State<QPFadeInEffect>
 
   void _onReplay() {
     _animationController.reset();
-    Future<TickerFuture>.delayed(
+    Future<void>.delayed(
       Duration(milliseconds: widget.delayInMilliseconds),
-      () => _animationController.forward(),
+      () {
+        if (mounted) {
+          _animationController.forward();
+        }
+      },
     );
   }
 
