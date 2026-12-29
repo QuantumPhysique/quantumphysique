@@ -189,7 +189,6 @@ class _AmoledListTile extends StatelessWidget {
     return QPGroupedWidget(
       color: Theme.of(context).colorScheme.surfaceBright,
       child: SwitchListTile(
-        dense: true,
         title: Text(
           strings.amoled,
           style: Theme.of(context).textTheme.bodyLarge,
