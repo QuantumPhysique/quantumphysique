@@ -57,7 +57,7 @@ class QPDialog extends StatelessWidget {
           style: Theme.of(context).textTheme.sporty.headlineSmall!.apply(
             color: Theme.of(context).colorScheme.onSurface,
           ),
-          maxLines: 1,
+          textAlign: TextAlign.center,
         ),
       ),
       content: content,

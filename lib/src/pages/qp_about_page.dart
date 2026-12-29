@@ -2,7 +2,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:quantumphysique/src/types/about_strings.dart';
 import 'package:quantumphysique/src/changelog/changelog.dart';
@@ -108,10 +107,9 @@ class QPAboutPage extends StatelessWidget {
           QPGroupedListTile(
             color: Theme.of(context).colorScheme.surfaceBright,
             dense: true,
-            title: AutoSizeText(
-              aboutStrings.version.allInCaps,
+            title: Text(
+              aboutStrings.version.inCaps,
               style: Theme.of(context).textTheme.bodyLarge,
-              maxLines: 1,
             ),
             trailing: FutureBuilder<String>(
               future: _getVersionNumber(),
@@ -125,10 +123,9 @@ class QPAboutPage extends StatelessWidget {
             QPGroupedListTile(
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
-              title: AutoSizeText(
-                aboutStrings.changelog.allInCaps,
+              title: Text(
+                aboutStrings.changelog.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
-                maxLines: 1,
               ),
               trailing: const Icon(Icons.article_outlined),
               onTap: () => showQPChangelog(
@@ -141,10 +138,9 @@ class QPAboutPage extends StatelessWidget {
             QPGroupedListTile(
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
-              title: AutoSizeText(
-                aboutStrings.sourceCode.allInCaps,
+              title: Text(
+                aboutStrings.sourceCode.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
-                maxLines: 1,
               ),
               trailing: const Icon(Icons.code),
               onTap: () async {
@@ -157,15 +153,13 @@ class QPAboutPage extends StatelessWidget {
             QPGroupedListTile(
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
-              title: AutoSizeText(
-                aboutStrings.licence.allInCaps,
+              title: Text(
+                aboutStrings.licence.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
-                maxLines: 1,
               ),
-              trailing: AutoSizeText(
+              trailing: Text(
                 licenceName!,
                 style: Theme.of(context).textTheme.bodyLarge,
-                maxLines: 1,
               ),
               onTap: () async {
                 if (await canLaunchUrlString(licenceUrl!)) {
