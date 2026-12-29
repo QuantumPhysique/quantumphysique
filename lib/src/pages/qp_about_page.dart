@@ -171,13 +171,13 @@ class QPAboutPage extends StatelessWidget {
       ),
       if (decorationWidget != null) decorationWidget!,
       Text(
-        aboutStrings.tplTitle.allInCaps,
+        aboutStrings.tplTitle.inCaps,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       if (tplAssets.isNotEmpty)
         QPWidgetGroup(
-          title: aboutStrings.tplAssetsGroup.allInCaps,
+          title: aboutStrings.tplAssetsGroup.inCaps,
           children: <Widget>[
             for (final QPThirdPartyLicence tpl in tplAssets)
               tpl.toListTile(context, aboutStrings),
@@ -185,7 +185,7 @@ class QPAboutPage extends StatelessWidget {
         ),
       if (tpls.isNotEmpty)
         QPWidgetGroup(
-          title: aboutStrings.tplPackagesGroup.allInCaps,
+          title: aboutStrings.tplPackagesGroup.inCaps,
           children: <Widget>[
             for (final QPThirdPartyLicence tpl in tpls)
               tpl.toListTile(context, aboutStrings),
