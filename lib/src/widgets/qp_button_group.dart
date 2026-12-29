@@ -65,7 +65,8 @@ class QPButtonGroup<T> extends StatelessWidget {
   /// Background color of the unselected segments.
   ///
   /// Defaults to [ColorScheme.surfaceBright] when omitted. The
-  /// selected segment always uses [ColorScheme.secondaryContainer].
+  /// selected segment uses [ColorScheme.secondary], or a grey while it is
+  /// disabled.
   final Color? color;
 
   @override
@@ -126,13 +127,15 @@ class _QPButtonGroupSegment<T> extends StatelessWidget {
     final ColorScheme cs = Theme.of(context).colorScheme;
     final TextTheme tt = Theme.of(context).textTheme;
 
-    final Color background = selected
-        ? cs.secondaryContainer
-        : unselectedColor ?? cs.surfaceBright;
+    final Color background = !selected
+        ? unselectedColor ?? cs.surfaceBright
+        : enabled
+        ? cs.secondary
+        : cs.onSurface.withValues(alpha: 0.12);
     final Color foreground = !enabled
         ? cs.onSurface.withValues(alpha: 0.38)
         : selected
-        ? cs.onSecondaryContainer
+        ? cs.onSecondary
         : cs.onSurfaceVariant;
     final ShapeBorder shape = selected
         ? const StadiumBorder()
