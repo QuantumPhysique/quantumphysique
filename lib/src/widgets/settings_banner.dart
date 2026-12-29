@@ -111,7 +111,7 @@ class QPSettingsBanner extends StatelessWidget {
             if (hasTrailingIcon)
               Positioned.fill(
                 child: Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: Padding(
                     padding: const EdgeInsets.all(padding / 2),
                     child: FractionallySizedBox(
