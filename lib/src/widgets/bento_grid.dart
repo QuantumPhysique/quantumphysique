@@ -22,8 +22,8 @@ class _BentoPlacement {
 /// A bento-style grid layout that auto-arranges [QPBentoCard] children.
 ///
 /// Wide enough for more than one section of [columns] columns, the grid
-/// lays out its rows in sections side by side, read from left to right, so
-/// that the cards keep their size.
+/// lays out its rows in sections side by side, in reading direction, so that
+/// the cards keep their size.
 class QPBentoGrid extends StatelessWidget {
   /// Constructor.
   const QPBentoGrid({required this.children, this.columns = 12, super.key});
@@ -237,8 +237,8 @@ class QPBentoGrid extends StatelessWidget {
               child: Stack(
                 children: <Widget>[
                   for (final _BentoPlacement p in placements)
-                    Positioned(
-                      left:
+                    PositionedDirectional(
+                      start:
                           rowPosition[p.row].section * (sectionWidth + gap) +
                           p.column * (cellSize + gap),
                       top: rowPosition[p.row].row * (cellSize + gap),
