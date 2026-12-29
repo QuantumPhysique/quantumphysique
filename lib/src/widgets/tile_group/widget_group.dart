@@ -81,21 +81,21 @@ class QPWidgetGroup extends StatelessWidget {
               ),
               child: Row(
                 children: <Widget>[
-                  if (title != null)
-                    Text(
-                      _inCaps(title!),
-                      style:
-                          titleStyle ??
-                          Theme.of(
-                            context,
-                          ).textTheme.sporty.titleMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.primary,
+                  Expanded(
+                    child: title == null
+                        ? const SizedBox.shrink()
+                        : Text(
+                            _inCaps(title!),
+                            style:
+                                titleStyle ??
+                                Theme.of(
+                                  context,
+                                ).textTheme.sporty.titleMedium?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
                           ),
-                    ),
-                  if (titleTrailing != null) ...<Widget>[
-                    const Spacer(),
-                    titleTrailing!,
-                  ],
+                  ),
+                  ?titleTrailing,
                 ],
               ),
             ),
@@ -183,21 +183,23 @@ class QPSliverWidgetGroup extends StatelessWidget {
                 ),
                 child: Row(
                   children: <Widget>[
-                    if (title != null)
-                      Text(
-                        _inCaps(title!),
-                        style:
-                            titleStyle ??
-                            Theme.of(
-                              context,
-                            ).textTheme.sporty.titleMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.primary,
+                    Expanded(
+                      child: title == null
+                          ? const SizedBox.shrink()
+                          : Text(
+                              _inCaps(title!),
+                              style:
+                                  titleStyle ??
+                                  Theme.of(
+                                    context,
+                                  ).textTheme.sporty.titleMedium?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
                             ),
-                      ),
-                    if (titleTrailing != null) ...<Widget>[
-                      const Spacer(),
-                      titleTrailing!,
-                    ],
+                    ),
+                    ?titleTrailing,
                   ],
                 ),
               ),

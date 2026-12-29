@@ -64,6 +64,7 @@ class QPHomeTab {
 ///     ),
 ///   ],
 ///   settingsPageBuilder: (_) => const MySettingsPage(),
+///   settingsTooltip: 'Settings',
 ///   onFABPressed: _handleAdd,
 ///   fabOnFirstTabOnly: true,
 ///   fabTooltip: 'Add',
@@ -74,7 +75,9 @@ class QPHomePage extends StatefulWidget {
   const QPHomePage({
     required this.tabs,
     required this.settingsPageBuilder,
+    this.settingsTooltip,
     this.onUserPressed,
+    this.userTooltip,
     this.onFABPressed,
     this.fabTooltip,
     this.fabOnFirstTabOnly = false,
@@ -101,10 +104,16 @@ class QPHomePage extends StatefulWidget {
   /// Builds the settings page navigated to when the gear icon is tapped.
   final WidgetBuilder settingsPageBuilder;
 
+  /// Tooltip of the gear icon, which also names it for screen readers.
+  final String? settingsTooltip;
+
   /// Called when the user icon (top-right) is tapped.
   ///
   /// When `null` the user icon is not shown.
   final VoidCallback? onUserPressed;
+
+  /// Tooltip of the user icon, which also names it for screen readers.
+  final String? userTooltip;
 
   /// Called when the FAB is tapped.
   ///
@@ -457,6 +466,7 @@ class _QPHomePageState extends State<QPHomePage> with TickerProviderStateMixin {
                 pinned: true,
                 leading: IconButton(
                   icon: PPIcon(PhosphorIconsDuotone.gear, context),
+                  tooltip: widget.settingsTooltip,
                   onPressed: () => Navigator.of(context).push<dynamic>(
                     MaterialPageRoute<Widget>(
                       builder: widget.settingsPageBuilder,
@@ -468,6 +478,7 @@ class _QPHomePageState extends State<QPHomePage> with TickerProviderStateMixin {
                   if (widget.onUserPressed != null)
                     IconButton(
                       icon: PPIcon(PhosphorIconsDuotone.userCircle, context),
+                      tooltip: widget.userTooltip,
                       onPressed: widget.onUserPressed,
                     ),
                 ],
