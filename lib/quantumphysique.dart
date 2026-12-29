@@ -51,6 +51,7 @@ export 'src/widgets/animate_in_effect.dart';
 export 'src/widgets/animation_replay_scope.dart';
 export 'src/widgets/bento_card.dart';
 export 'src/widgets/bento_grid.dart';
+export 'src/widgets/bento_stat.dart' show QPStatValue;
 export 'src/widgets/settings_banner.dart';
 export 'src/widgets/changelog_widget.dart';
 export 'src/widgets/sliver_app_bar_snap.dart';
