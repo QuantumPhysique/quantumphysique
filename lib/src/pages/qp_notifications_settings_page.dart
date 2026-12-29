@@ -86,10 +86,7 @@ class _QPNotificationsSettingsPageState
               widget.strings.reminderEnabled.inCaps,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
-            subtitle: Text(
-              widget.strings.reminderSubtitle.inCaps,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            subtitle: Text(widget.strings.reminderSubtitle.inCaps),
             trailing: Switch(
               value: notifier.reminderEnabled,
               onChanged: (bool value) async {

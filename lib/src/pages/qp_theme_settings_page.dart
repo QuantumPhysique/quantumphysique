@@ -197,10 +197,7 @@ class _AmoledListTile extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(
           horizontal: QPLayout.padding,
         ),
-        subtitle: Text(
-          strings.amoledSubtitle,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+        subtitle: Text(strings.amoledSubtitle),
         value: Provider.of<QPNotifier>(context).isAmoled,
         onChanged: (bool value) {
           Provider.of<QPNotifier>(context, listen: false).isAmoled = value;
