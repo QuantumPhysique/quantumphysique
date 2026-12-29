@@ -196,10 +196,14 @@ class QPGroupedChip extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Material(
           color: Colors.transparent,
-          child: InkWell(
-            customBorder: shape,
-            onTap: () => onSelected(!selected),
-            child: Center(child: child),
+          child: Semantics(
+            button: true,
+            selected: selected,
+            child: InkWell(
+              customBorder: shape,
+              onTap: () => onSelected(!selected),
+              child: Center(child: child),
+            ),
           ),
         ),
       ),
