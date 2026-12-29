@@ -109,7 +109,7 @@ class QPAboutPage extends StatelessWidget {
             color: Theme.of(context).colorScheme.surfaceBright,
             dense: true,
             title: AutoSizeText(
-              aboutStrings.version.allInCaps,
+              aboutStrings.version.inCaps,
               style: Theme.of(context).textTheme.bodyLarge,
               maxLines: 1,
             ),
@@ -126,7 +126,7 @@ class QPAboutPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: AutoSizeText(
-                aboutStrings.changelog.allInCaps,
+                aboutStrings.changelog.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
                 maxLines: 1,
               ),
@@ -142,7 +142,7 @@ class QPAboutPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: AutoSizeText(
-                aboutStrings.sourceCode.allInCaps,
+                aboutStrings.sourceCode.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
                 maxLines: 1,
               ),
@@ -158,7 +158,7 @@ class QPAboutPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: AutoSizeText(
-                aboutStrings.licence.allInCaps,
+                aboutStrings.licence.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
                 maxLines: 1,
               ),
