@@ -108,7 +108,7 @@ class QPAboutPage extends StatelessWidget {
             color: Theme.of(context).colorScheme.surfaceBright,
             dense: true,
             title: Text(
-              aboutStrings.version.allInCaps,
+              aboutStrings.version.inCaps,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             trailing: FutureBuilder<String>(
@@ -124,7 +124,7 @@ class QPAboutPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: Text(
-                aboutStrings.changelog.allInCaps,
+                aboutStrings.changelog.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               trailing: const Icon(Icons.article_outlined),
@@ -139,7 +139,7 @@ class QPAboutPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: Text(
-                aboutStrings.sourceCode.allInCaps,
+                aboutStrings.sourceCode.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               trailing: const Icon(Icons.code),
@@ -154,7 +154,7 @@ class QPAboutPage extends StatelessWidget {
               color: Theme.of(context).colorScheme.surfaceBright,
               dense: true,
               title: Text(
-                aboutStrings.licence.allInCaps,
+                aboutStrings.licence.inCaps,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               trailing: Text(
