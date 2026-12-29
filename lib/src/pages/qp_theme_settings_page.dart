@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:provider/provider.dart';
 import 'package:quantumphysique/src/notifier/qp_notifier.dart';
 import 'package:quantumphysique/src/notifier/qp_theme_builder.dart';
@@ -137,31 +136,40 @@ class _DarkModeListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const double halfPad = QPLayout.smallPadding;
-    return QPGroupedListTile(
+    return QPGroupedWidget(
       color: Theme.of(context).colorScheme.surfaceBright,
-      contentPadding: const EdgeInsets.fromLTRB(
-        QPLayout.padding,
-        halfPad,
-        QPLayout.padding,
-        halfPad,
-      ),
-      title: AutoSizeText(
-        strings.darkMode,
-        style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
-      ),
-      trailing: QPButtonGroup<ThemeMode>(
-        expanded: false,
-        items: _orderedThemeModes,
-        color: Theme.of(context).colorScheme.surfaceContainer,
-        selected: Provider.of<QPNotifier>(context).themeMode,
-        tooltipBuilder: _modeName,
-        labelBuilder: (BuildContext context, ThemeMode mode, bool selected) =>
-            Icon(_themeModeIcon(mode, active: selected)),
-        onSelected: (ThemeMode mode) {
-          Provider.of<QPNotifier>(context, listen: false).themeMode = mode;
-        },
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(
+          horizontal: QPLayout.padding,
+          vertical: QPLayout.smallPadding,
+        ),
+        // The buttons go below the title where both do not fit in one row.
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: QPLayout.padding,
+          children: <Widget>[
+            Text(
+              strings.darkMode,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            QPButtonGroup<ThemeMode>(
+              expanded: false,
+              items: _orderedThemeModes,
+              color: Theme.of(context).colorScheme.surfaceContainer,
+              selected: Provider.of<QPNotifier>(context).themeMode,
+              tooltipBuilder: _modeName,
+              labelBuilder:
+                  (BuildContext context, ThemeMode mode, bool selected) =>
+                      Icon(_themeModeIcon(mode, active: selected)),
+              onSelected: (ThemeMode mode) {
+                Provider.of<QPNotifier>(context, listen: false).themeMode =
+                    mode;
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -182,17 +190,16 @@ class _AmoledListTile extends StatelessWidget {
       color: Theme.of(context).colorScheme.surfaceBright,
       child: SwitchListTile(
         dense: true,
-        title: AutoSizeText(
+        title: Text(
           strings.amoled,
           style: Theme.of(context).textTheme.bodyLarge,
-          maxLines: 1,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: QPLayout.padding,
         ),
-        subtitle: AutoSizeText(
+        subtitle: Text(
           strings.amoledSubtitle,
-          style: Theme.of(context).textTheme.labelSmall,
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
         value: Provider.of<QPNotifier>(context).isAmoled,
         onChanged: (bool value) {
@@ -228,10 +235,16 @@ class _ContrastLevelSetting extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            AutoSizeText(
-              strings.highContrast,
-              style: Theme.of(context).textTheme.bodyLarge,
-              maxLines: 1,
+            // Shrinks beside the slider rather than breaking inside a word.
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  strings.highContrast,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+              ),
             ),
             Slider(
               value: notifier.contrastLevel.idx.toDouble(),
@@ -279,15 +292,16 @@ class _PaletteCarousel extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              AutoSizeText(
-                ctheme.name,
-                style: Theme.of(ctx).textTheme.emphasized.labelMedium?.apply(
-                  color: isSelected
-                      ? qpTheme.themeData.colorScheme.onPrimaryContainer
-                      : qpTheme.themeData.colorScheme.onSurface,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  ctheme.name,
+                  style: Theme.of(ctx).textTheme.emphasized.labelMedium?.apply(
+                    color: isSelected
+                        ? qpTheme.themeData.colorScheme.onPrimaryContainer
+                        : qpTheme.themeData.colorScheme.onSurface,
+                  ),
                 ),
-                maxLines: 1,
-                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 0.5 * QPLayout.padding),
               QPBurgerTheme(
@@ -331,15 +345,16 @@ class _SchemeVariantCarousel extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              AutoSizeText(
-                variant.name,
-                style: Theme.of(ctx).textTheme.labelMedium?.copyWith(
-                  color: isSelected
-                      ? td.colorScheme.onPrimaryContainer
-                      : td.colorScheme.onSurface,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  variant.name,
+                  style: Theme.of(ctx).textTheme.labelMedium?.copyWith(
+                    color: isSelected
+                        ? td.colorScheme.onPrimaryContainer
+                        : td.colorScheme.onSurface,
+                  ),
                 ),
-                maxLines: 1,
-                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 0.5 * QPLayout.padding),
               QPBurgerTheme(

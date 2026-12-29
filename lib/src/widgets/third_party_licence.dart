@@ -2,7 +2,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:quantumphysique/src/types/about_strings.dart';
 import 'package:quantumphysique/src/types/string_extension.dart';
 import 'package:quantumphysique/src/widgets/tile_group/tile_group.dart';
@@ -43,14 +42,10 @@ class QPThirdPartyLicence {
       QPGroupedListTile(
         dense: true,
         color: Theme.of(context).colorScheme.surfaceBright,
-        title: AutoSizeText(
-          name.inCaps,
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
-        subtitle: AutoSizeText(
+        title: Text(name.inCaps, style: Theme.of(context).textTheme.bodyLarge),
+        subtitle: Text(
           strings.undertpl(years: years, author: author, licence: licence),
           style: Theme.of(context).textTheme.bodySmall,
-          maxLines: 2,
         ),
         isThreeLine: false,
         onTap: () async {
