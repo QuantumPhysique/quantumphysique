@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:quantumphysique/src/theme/qp_adaptive.dart';
 import 'package:quantumphysique/src/widgets/bento_card.dart';
+import 'package:quantumphysique/src/widgets/bento_stat.dart';
 import 'package:quantumphysique/src/widgets/qp_layout.dart';
 
 /// Computed position and size for a single [QPBentoCard] within the grid.
@@ -217,26 +218,36 @@ class QPBentoGrid extends StatelessWidget {
               ? sectionRows * cellSize + (sectionRows - 1) * gap
               : 0;
 
+          Size sizeOf(QPBentoCard card) {
+            final int rows = card.rowSpan.clamp(1, 100);
+            return Size(
+              card.columnSpan * cellSize + (card.columnSpan - 1) * gap,
+              rows * cellSize + (rows - 1) * gap,
+            );
+          }
+
           return SizedBox(
             height: totalHeight,
-            child: Stack(
-              children: <Widget>[
-                for (final _BentoPlacement p in placements)
-                  Positioned(
-                    left:
-                        rowPosition[p.row].section * (sectionWidth + gap) +
-                        p.column * (cellSize + gap),
-                    top: rowPosition[p.row].row * (cellSize + gap),
-                    width:
-                        p.card.columnSpan * cellSize +
-                        (p.card.columnSpan - 1) * gap,
-                    height: () {
-                      final int rs = p.card.rowSpan.clamp(1, 100);
-                      return rs * cellSize + (rs - 1) * gap;
-                    }(),
-                    child: p.card,
-                  ),
-              ],
+            child: BentoStatScope(
+              look: bentoStatLook(context, <(BentoStat, Size)>[
+                for (final QPBentoCard card in children)
+                  if (card.child case final BentoStat stat)
+                    (stat, sizeOf(card)),
+              ]),
+              child: Stack(
+                children: <Widget>[
+                  for (final _BentoPlacement p in placements)
+                    Positioned(
+                      left:
+                          rowPosition[p.row].section * (sectionWidth + gap) +
+                          p.column * (cellSize + gap),
+                      top: rowPosition[p.row].row * (cellSize + gap),
+                      width: sizeOf(p.card).width,
+                      height: sizeOf(p.card).height,
+                      child: p.card,
+                    ),
+                ],
+              ),
             ),
           );
         },
