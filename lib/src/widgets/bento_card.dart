@@ -605,10 +605,19 @@ class _RotatingShapeState extends State<_RotatingShape>
   @override
   void initState() {
     super.initState();
-    _rotation = AnimationController(vsync: this, duration: widget.duration)
-      ..repeat();
+    _rotation = AnimationController(vsync: this, duration: widget.duration);
     _morph = AnimationController.unbounded(vsync: this, value: 1);
     _morphStart = widget.shape;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _rotation.stop();
+    } else {
+      _rotation.repeat();
+    }
   }
 
   @override
