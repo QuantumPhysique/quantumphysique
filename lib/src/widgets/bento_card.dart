@@ -432,6 +432,17 @@ class QPBentoCard extends StatelessWidget {
     );
   }
 
+  /// [child] as one button for screen readers, named by its content, or just
+  /// [child] without an [onTap].
+  Widget _tappable(Widget child) => onTap == null
+      ? child
+      : MergeSemantics(
+          child: Semantics(
+            button: true,
+            child: GestureDetector(onTap: onTap, child: child),
+          ),
+        );
+
   @override
   Widget build(BuildContext context) {
     final Color bgColor =
@@ -451,9 +462,8 @@ class QPBentoCard extends StatelessWidget {
     };
 
     if (_rotateDuration > Duration.zero && _m3eShape != null) {
-      return GestureDetector(
-        onTap: onTap,
-        child: QPAnimateInEffect(
+      return _tappable(
+        QPAnimateInEffect(
           delayInMilliseconds: delayInMilliseconds,
           durationInMilliseconds: QPLayout.transitionSlow.inMilliseconds,
           child: LayoutBuilder(
@@ -494,9 +504,8 @@ class QPBentoCard extends StatelessWidget {
     return QPAnimateInEffect(
       delayInMilliseconds: delayInMilliseconds,
       durationInMilliseconds: QPLayout.transitionSlow.inMilliseconds,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Card(
+      child: _tappable(
+        Card(
           shape: shape,
           color: bgColor,
           margin: EdgeInsets.zero,
