@@ -14,6 +14,9 @@ enum _BentoCardMode { custom, text, textEmphasized, textInline }
 /// Height in grid rows of a stat card with texts in their normal size.
 const int _statRows = 2;
 
+/// Smallest font size of a label, for long words and narrow cards.
+const double _minLabelSize = 8;
+
 /// A card widget for use within a [BentoGrid].
 class QPBentoCard extends StatelessWidget {
   /// Default constructor with a custom child widget.
@@ -335,6 +338,8 @@ class QPBentoCard extends StatelessWidget {
           context,
         ).textTheme.bodyLarge!.onSurface(context).copyWith(color: _textColor),
         maxLines: 3,
+        wrapWords: false,
+        minFontSize: _minLabelSize,
         textAlign: TextAlign.center,
       ),
     );
@@ -421,6 +426,8 @@ class QPBentoCard extends StatelessWidget {
                 context,
               ).textTheme.bodyMedium!.copyWith(height: 1.0, color: labelColor),
               maxLines: _labelMaxLines,
+              wrapWords: false,
+              minFontSize: _minLabelSize,
               textAlign: TextAlign.center,
             ),
           ),
@@ -571,6 +578,8 @@ class _HeroContent extends StatelessWidget {
                   context,
                 ).textTheme.bodyLarge!.copyWith(color: color, height: 1.0),
                 maxLines: 3,
+                wrapWords: false,
+                minFontSize: _minLabelSize,
                 textAlign: TextAlign.center,
               ),
             ),
