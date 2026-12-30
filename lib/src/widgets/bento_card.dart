@@ -5,10 +5,14 @@ import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:quantumphysique/src/theme/qp_theme.dart';
 import 'package:quantumphysique/src/types/font.dart';
 import 'package:quantumphysique/src/widgets/animate_in_effect.dart';
+import 'package:quantumphysique/src/widgets/bento_stat.dart';
 import 'package:quantumphysique/src/widgets/qp_layout.dart';
 
 /// The internal layout mode selected by each [QPBentoCard] constructor.
 enum _BentoCardMode { custom, text, textEmphasized, textInline }
+
+/// Height in grid rows of a stat card with texts in their normal size.
+const int _statRows = 2;
 
 /// A card widget for use within a [BentoGrid].
 class QPBentoCard extends StatelessWidget {
@@ -174,6 +178,86 @@ class QPBentoCard extends StatelessWidget {
       ),
     );
   }
+
+  /// Card of a stat: its [name], its [unit] in quieter type and its [value] as
+  /// a large number.
+  ///
+  /// On a card more than twice as wide as high the number stands beside the
+  /// name, on other cards below it. [progress], from 0 to 1, is the outline of
+  /// the card, or on a card up to two rows high a bar between the two. The
+  /// stat cards of a grid share their look.
+  factory QPBentoCard.stat({
+    required String name,
+    required String value,
+    String unit = '',
+    double? progress,
+    Color? textColor,
+    int columnSpan = 6,
+    int rowSpan = 3,
+    Color? backgroundColor,
+    int delayInMilliseconds = 0,
+    VoidCallback? onTap,
+    Key? key,
+  }) => QPBentoCard(
+    columnSpan: columnSpan,
+    rowSpan: rowSpan,
+    backgroundColor: backgroundColor,
+    delayInMilliseconds: delayInMilliseconds,
+    onTap: onTap,
+    key: key,
+    child: columnSpan > 2 * rowSpan
+        ? BentoStatInline(
+            name: name,
+            unit: unit,
+            value: value,
+            textScale: math.max(1, rowSpan / _statRows),
+            outlined: progress != null && rowSpan > _statRows,
+            progress: progress,
+            color: textColor,
+          )
+        : progress == null
+        ? BentoStatStacked(
+            name: name,
+            unit: unit,
+            value: value,
+            color: textColor,
+          )
+        : BentoStatOutlined(
+            name: name,
+            unit: unit,
+            value: value,
+            progress: progress,
+            color: textColor,
+          ),
+  );
+
+  /// Card across the grid with several [values] of a stat, each above its
+  /// label, beside its [name] and [unit].
+  factory QPBentoCard.statValues({
+    required String name,
+    required List<QPStatValue> values,
+    String unit = '',
+    Color? textColor,
+    int columnSpan = 12,
+    int rowSpan = 2,
+    Color? backgroundColor,
+    int delayInMilliseconds = 0,
+    VoidCallback? onTap,
+    Key? key,
+  }) => QPBentoCard(
+    columnSpan: columnSpan,
+    rowSpan: rowSpan,
+    backgroundColor: backgroundColor,
+    delayInMilliseconds: delayInMilliseconds,
+    onTap: onTap,
+    key: key,
+    child: BentoStatValues(
+      name: name,
+      unit: unit,
+      values: values,
+      color: textColor,
+    ),
+  );
 
   /// Child widget for the default and [BentoCard.shaped] constructors.
   final Widget? child;
@@ -348,6 +432,17 @@ class QPBentoCard extends StatelessWidget {
     );
   }
 
+  /// [child] as one button for screen readers, named by its content, or just
+  /// [child] without an [onTap].
+  Widget _tappable(Widget child) => onTap == null
+      ? child
+      : MergeSemantics(
+          child: Semantics(
+            button: true,
+            child: GestureDetector(onTap: onTap, child: child),
+          ),
+        );
+
   @override
   Widget build(BuildContext context) {
     final Color bgColor =
@@ -367,9 +462,8 @@ class QPBentoCard extends StatelessWidget {
     };
 
     if (_rotateDuration > Duration.zero && _m3eShape != null) {
-      return GestureDetector(
-        onTap: onTap,
-        child: QPAnimateInEffect(
+      return _tappable(
+        QPAnimateInEffect(
           delayInMilliseconds: delayInMilliseconds,
           durationInMilliseconds: QPLayout.transitionSlow.inMilliseconds,
           child: LayoutBuilder(
@@ -410,9 +504,8 @@ class QPBentoCard extends StatelessWidget {
     return QPAnimateInEffect(
       delayInMilliseconds: delayInMilliseconds,
       durationInMilliseconds: QPLayout.transitionSlow.inMilliseconds,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Card(
+      child: _tappable(
+        Card(
           shape: shape,
           color: bgColor,
           margin: EdgeInsets.zero,
@@ -512,10 +605,19 @@ class _RotatingShapeState extends State<_RotatingShape>
   @override
   void initState() {
     super.initState();
-    _rotation = AnimationController(vsync: this, duration: widget.duration)
-      ..repeat();
+    _rotation = AnimationController(vsync: this, duration: widget.duration);
     _morph = AnimationController.unbounded(vsync: this, value: 1);
     _morphStart = widget.shape;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _rotation.stop();
+    } else {
+      _rotation.repeat();
+    }
   }
 
   @override

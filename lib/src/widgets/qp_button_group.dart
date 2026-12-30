@@ -138,20 +138,25 @@ class _QPButtonGroupSegment<T> extends StatelessWidget {
         ? const StadiumBorder()
         : QPLayout.innerBorderShape;
 
-    final Widget inkWell = InkWell(
-      onTap: enabled ? () => onSelected(value) : null,
-      customBorder: shape,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
-        child: Center(
-          child: DefaultTextStyle.merge(
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: tt.titleMedium?.copyWith(color: foreground),
-            child: IconTheme.merge(
-              data: IconThemeData(color: foreground),
-              child: label,
+    final Widget inkWell = Semantics(
+      button: true,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      child: InkWell(
+        onTap: enabled ? () => onSelected(value) : null,
+        customBorder: shape,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: QPLayout.padding),
+          child: Center(
+            child: DefaultTextStyle.merge(
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: tt.titleMedium?.copyWith(color: foreground),
+              child: IconTheme.merge(
+                data: IconThemeData(color: foreground),
+                child: label,
+              ),
             ),
           ),
         ),

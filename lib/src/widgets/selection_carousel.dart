@@ -62,7 +62,8 @@ class QPSelectionCarousel<T> extends StatefulWidget {
   /// Called when the user selects [item].
   final void Function(T item) onSelected;
 
-  /// Builds the preview widget shown inside each carousel card.
+  /// Builds the preview widget shown inside each carousel card; its text or
+  /// semantic label names the item for screen readers.
   final Widget Function(BuildContext context, T item) previewBuilder;
 
   /// Optional custom shape per item. Defaults to [qpSelectionCarouselItemShape].
@@ -155,14 +156,20 @@ class _QPSelectionCarouselState<T> extends State<QPSelectionCarousel<T>> {
         padding: const EdgeInsets.symmetric(horizontal: space),
         itemSnapping: true,
         backgroundColor: Colors.transparent,
-        onTap: (int index) => widget.onSelected(items[index]),
+        // Its ink well would be a button without a name beside the item.
+        enableSplash: false,
         shape: QPLayout.innerBorderShape,
         children: List<Widget>.generate(items.length, (int index) {
           final T item = items[index];
           final bool isSelected = widget.isSelected(item);
-          return QPGroupedWidget(
-            key: ValueKey<T>(item),
-            shape: shapeFn(context, index, items.length, isSelected),
+          final ShapeBorder shape = shapeFn(
+            context,
+            index,
+            items.length,
+            isSelected,
+          );
+          final Widget card = QPGroupedWidget(
+            shape: shape,
             color: isSelected
                 ? Theme.of(context).colorScheme.primaryContainer
                 : Theme.of(context).colorScheme.surfaceBright,
@@ -179,26 +186,49 @@ class _QPSelectionCarouselState<T> extends State<QPSelectionCarousel<T>> {
                       0.5 * padding,
                       0.5 * padding,
                     ),
-                    child: SizedBox(
-                      height: 24,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: SizedBox(
-                          height: 24,
-                          child: Center(
-                            child: Radio<T>(
-                              value: item,
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              visualDensity: const VisualDensity(
-                                horizontal: -4,
-                                vertical: -4,
+                    // The whole item is the choice.
+                    child: ExcludeSemantics(
+                      child: SizedBox(
+                        height: 24,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: SizedBox(
+                            height: 24,
+                            child: Center(
+                              child: Radio<T>(
+                                value: item,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                visualDensity: const VisualDensity(
+                                  horizontal: -4,
+                                  vertical: -4,
+                                ),
+                                splashRadius: 0,
                               ),
-                              splashRadius: 0,
                             ),
                           ),
                         ),
                       ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+          return MergeSemantics(
+            key: ValueKey<T>(item),
+            child: Semantics(
+              inMutuallyExclusiveGroup: true,
+              checked: isSelected,
+              child: Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  card,
+                  Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      customBorder: shape,
+                      onTap: () => widget.onSelected(item),
                     ),
                   ),
                 ],

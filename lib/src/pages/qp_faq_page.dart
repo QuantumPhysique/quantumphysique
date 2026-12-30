@@ -96,7 +96,6 @@ class _QPFAQEntryWidget extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyMedium!.copyWith(
               color: Theme.of(context).colorScheme.onSurface,
             ),
-            textAlign: TextAlign.justify,
           ),
         ),
         ?entry.answerWidget,

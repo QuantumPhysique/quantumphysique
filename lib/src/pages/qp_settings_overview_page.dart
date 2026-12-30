@@ -260,13 +260,8 @@ class _SettingsTile extends StatelessWidget {
       title: Text(
         tile.title.inCaps,
         style: Theme.of(context).textTheme.bodyLarge,
-        maxLines: 1,
       ),
-      subtitle: Text(
-        tile.subtitle.inCaps,
-        style: Theme.of(context).textTheme.bodyMedium,
-        maxLines: 1,
-      ),
+      subtitle: Text(tile.subtitle.inCaps),
       onTap: tile.onTap == null && tile.pageBuilder == null ? null : onTap,
     );
   }

@@ -74,7 +74,6 @@ class _QPNotificationsSettingsPageState
 
     final List<Widget> sliverList = <Widget>[
       QPWidgetGroup(
-        title: widget.strings.reminderTitle,
         children: <Widget>[
           QPGroupedListTile(
             color: Theme.of(context).colorScheme.surfaceBright,
@@ -86,10 +85,7 @@ class _QPNotificationsSettingsPageState
               widget.strings.reminderEnabled.inCaps,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
-            subtitle: Text(
-              widget.strings.reminderSubtitle.inCaps,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+            subtitle: Text(widget.strings.reminderSubtitle.inCaps),
             trailing: Switch(
               value: notifier.reminderEnabled,
               onChanged: (bool value) async {
@@ -110,6 +106,7 @@ class _QPNotificationsSettingsPageState
       ),
       if (notifier.reminderEnabled) ...<Widget>[
         QPWidgetGroup(
+          title: widget.strings.reminderDays,
           direction: Axis.horizontal,
           scrollable: true,
           children: <Widget>[
@@ -143,7 +140,6 @@ class _QPNotificationsSettingsPageState
           ],
         ),
         QPWidgetGroup(
-          title: widget.strings.reminderTime,
           children: <Widget>[
             QPGroupedListTile(
               color: Theme.of(context).colorScheme.surfaceBright,

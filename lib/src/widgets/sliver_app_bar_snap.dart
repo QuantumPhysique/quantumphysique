@@ -97,7 +97,7 @@ class _QPSliverAppBarSnapState extends State<QPSliverAppBarSnap> {
                 pinned: true,
                 stretch: true,
                 title: Text(
-                  widget.title.allInCaps,
+                  widget.title.inCaps,
                   style: Theme.of(context).textTheme.sporty.headlineMedium
                       ?.apply(color: Theme.of(context).colorScheme.onSurface),
                 ),
