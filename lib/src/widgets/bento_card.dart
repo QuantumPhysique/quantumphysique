@@ -394,15 +394,18 @@ class QPBentoCard extends StatelessWidget {
     final Color labelColor =
         _textColor ?? Theme.of(context).colorScheme.onSurface;
     final Widget valueWidget = Expanded(
-      child: Align(
-        alignment: Alignment.center,
-        child: AutoSizeText(
-          _value!,
-          style: Theme.of(context).textTheme
-              .variant(_valueVariant)
-              .displayLarge!
-              .copyWith(fontSize: 200, color: _textColor),
-          maxLines: 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: QPLayout.smallPadding),
+        child: Align(
+          alignment: Alignment.center,
+          child: AutoSizeText(
+            _value!,
+            style: Theme.of(context).textTheme
+                .variant(_valueVariant)
+                .displayLarge!
+                .copyWith(fontSize: 200, color: _textColor),
+            maxLines: 1,
+          ),
         ),
       ),
     );
